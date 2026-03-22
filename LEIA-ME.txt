@@ -1,0 +1,22 @@
+PAINEL EXCLUSIVA AÇAÍSTEL
+
+Senha inicial:
+acai123
+
+Para marcar resgatado funcionar, use estas regras no Firebase:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /jogadas/{docId} {
+      allow read: if true;
+      allow create: if true;
+      allow update: if true;
+      allow delete: if false;
+    }
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
